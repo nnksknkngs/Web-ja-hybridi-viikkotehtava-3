@@ -1,22 +1,42 @@
-import React from 'react';
-import { View, Text, Button } from 'react-native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { RootStackParamList } from '../navigationTypes';
+import React, { useLayoutEffect } from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { Ionicons } from '@expo/vector-icons';
 
-type HomeScreenNavigationProp = StackNavigationProp<RootStackParamList, 'Home'>;
+type Props = NativeStackScreenProps<any>
 
-type Props = {
-  navigation: HomeScreenNavigationProp;
-};
+export default function HomeScreen ({navigation}:Props) {
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerStyle: { backgroundColor: 'red' },
+      headerTitleStyle: { color: '#fff' },
+      headerRight: () => (
+        <Ionicons
+          name="arrow-forward"
+          size={24}
+          color="#fff"
+          style={{ marginRight: 0, padding: 0 }}
+          onPress={() => navigation.navigate('SecondScreen')}
+          />
+      ),
+    });
+  }, []);
 
-export default function HomeScreen({ navigation }: Props) {
+
   return (
-    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-      <Text>Home Screen</Text>
-      <Button
-        title="Go to Second Screen"
-        onPress={() => navigation.navigate('Second')}
-      />
+    <View style={styles.container}>
+      <Text style={styles.text}>Welcome to the Home Screen!</Text>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  text: {
+    fontSize: 24,
+  },
+});

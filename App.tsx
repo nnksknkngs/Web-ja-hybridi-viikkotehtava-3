@@ -1,30 +1,26 @@
-import * as React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
-import { createStackNavigator } from '@react-navigation/stack';
-import { Provider as PaperProvider } from 'react-native-paper';
+import { createNativeStackNavigator, NativeStackScreenProps } from '@react-navigation/native-stack'
+import { StatusBar } from 'expo-status-bar';
+import { StyleSheet } from 'react-native';
 import HomeScreen from './screens/HomeScreen';
 import SecondScreen from './screens/SecondScreen';
-import CustomNavigationBar from './components/AppBar';
-import { RootStackParamList } from './navigationTypes';
+import AppBar from './components/AppBar';
 
-const Stack = createStackNavigator<RootStackParamList>();
+export type RootStackParamList = {
+  Home: undefined;
+  Second: undefined;
+};
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <PaperProvider>
-      <NavigationContainer>
-        <Stack.Navigator
-          initialRouteName="Home"
-          screenOptions={{
-            header: (props) => <CustomNavigationBar {...props} />,
-          }}
-        >
-          <Stack.Screen name="Home" component={HomeScreen} />
-          <Stack.Screen name="Second" component={SecondScreen} />
-        </Stack.Navigator>
-      </NavigationContainer>
-    </PaperProvider>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Home">
+        <Stack.Screen name="Home" component={HomeScreen} />
+        <Stack.Screen name="Second" component={SecondScreen} />
+      </Stack.Navigator>
+      <StatusBar style="auto" />
+    </NavigationContainer>
   );
 }
-
-console.log("SecondScreen =", SecondScreen);
